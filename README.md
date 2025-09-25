@@ -1,70 +1,70 @@
 <div align="center">
   <h1>✨ Gemini Aura Chat</h1>
-  <p>Современный чат на React + Vite с потоковой генерацией ответов Gemini</p>
+  <p>A modern React + Vite chat with streaming answers from Google Gemini</p>
   <img width="100%" alt="Banner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
 ---
 
-## О проекте
+## About
 
-Gemini Aura Chat — это SPA-приложение на React + TypeScript, которое подключается к API Google Gemini через SDK `@google/genai` и поддерживает потоковую подгрузку ответа. Интерфейс выполнен в стиле «glassmorphism» с Tailwind CDN. Проект собран на Vite, готов к локальному запуску и деплою.
+Gemini Aura Chat is a React + TypeScript SPA that connects to Google Gemini via the `@google/genai` SDK and supports streaming responses. The UI uses a glassmorphism style with Tailwind (CDN). Built with Vite for fast local dev and easy deploys.
 
-## Стек
+## Stack
 
 - React 19, React DOM 19
 - TypeScript 5
 - Vite 6
-- @google/genai (официальный SDK)
-- Tailwind (через CDN)
+- `@google/genai` (official SDK)
+- Tailwind (via CDN)
 
-## Возможности
+## Features
 
-- Потоковая генерация ответа: сообщение ассистента наполняется по мере получения чанков
-- Управление состоянием чата и «новым диалогом»
-- Разделение на компоненты: `Header`, `ChatWindow`, `MessageInput`, `WelcomeScreen`, `ChatMessage`, `LoadingIndicator`
+- Streaming responses: the assistant message fills in as chunks arrive
+- New chat flow and message state management
+- Modular components: `Header`, `ChatWindow`, `MessageInput`, `WelcomeScreen`, `ChatMessage`, `LoadingIndicator`
 
-## Скрипты
+## Scripts
 
-- `npm run dev` — запуск в режиме разработки (Vite Dev Server)
-- `npm run build` — сборка продакшн-бандла
-- `npm run preview` — предпросмотр собранного билда
+- `npm run dev` — development server (Vite)
+- `npm run build` — production build
+- `npm run preview` — preview the built app
 
-## Требования
+## Requirements
 
 - Node.js 18+
-- Активный ключ Gemini API
+- A valid Gemini API key
 
-## Установка и запуск
+## Setup & Run
 
-1. Установите зависимости:
+1) Install dependencies:
 
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-2. Создайте файл окружения `.env.local` в корне проекта (он уже добавлен в `.gitignore`) и укажите ключ:
+2) Create `.env.local` in the project root (already in `.gitignore`) and set your key:
 
-   ```env
-   GEMINI_API_KEY=ВАШ_КЛЮЧ_GEMINI
-   ```
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
 
-3. Запустите приложение в dev-режиме:
+3) Start the dev server:
 
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run dev
+```
 
-4. Откройте в браузере адрес, который выведет Vite (по умолчанию `http://localhost:3000`).
+4) Open the URL printed by Vite (default `http://localhost:3000`).
 
-## Как это работает
+## How it works
 
-- Конфигурация Vite: `vite.config.ts` — подключает плагин React и прокидывает `GEMINI_API_KEY` в `define` как `process.env.API_KEY`/`process.env.GEMINI_API_KEY`.
-- Подключение к Gemini: `services/geminiService.ts` использует `@google/genai`, создаёт чат `ai.chats.create({ model: 'gemini-2.5-flash', ... })`.
-- Главная логика UI: `App.tsx` — хранит сообщения в состоянии, открывает поток через `sendMessageStream` и построчно дописывает ответ бота.
-- Корневой HTML: `index.html` — Tailwind через CDN, Import Map для CDN-версий React/SDK (для локальной разработки используется установленные зависимости из `package.json`).
+- Vite config: `vite.config.ts` enables React plugin and exposes `GEMINI_API_KEY` via `define` as `process.env.API_KEY` / `process.env.GEMINI_API_KEY`.
+- Gemini connection: `services/geminiService.ts` uses `@google/genai` to create a chat via `ai.chats.create({ model: 'gemini-2.5-flash', ... })`.
+- Main UI logic: `App.tsx` stores messages and uses `sendMessageStream` to append assistant output as it arrives.
+- Root HTML: `index.html` wires Tailwind via CDN and contains import maps; local dev uses installed `package.json` deps.
 
-## Структура проекта
+## Project structure
 
 ```
 .
@@ -84,39 +84,39 @@ Gemini Aura Chat — это SPA-приложение на React + TypeScript, к
 ├─ vite.config.ts
 ├─ tsconfig.json
 ├─ package.json
-└─ .env.local (в .gitignore)
+└─ .env.local (gitignored)
 ```
 
-## Настройка окружения
+## Environment
 
-- Файл `.env.local` должен содержать переменную `GEMINI_API_KEY`.
-- В `vite.config.ts` ключ пробрасывается как:
+- `.env.local` must contain `GEMINI_API_KEY`.
+- In `vite.config.ts` the key is exposed as:
 
-  ```ts
-  define: {
-    'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
-  }
-  ```
+```ts
+define: {
+  'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+  'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+}
+```
 
-## Частые проблемы и решения
+## Common issues
 
-- «This JSX tag requires the module path 'react/jsx-runtime' to exist…»
-  - Убедитесь, что установлены зависимости: `npm install`.
-  - В `tsconfig.json` опция `"jsx": "react-jsx"` уже включена.
-  - Для React 19 типы встроены, отдельные пакеты `@types/react` и `@types/react-dom` не нужны. Если вы их устанавливали ранее — удалите, затем переустановите зависимости.
-  - Если IDE кэширует ошибки, перезапустите её и перезапустите Vite.
+- “This JSX tag requires the module path 'react/jsx-runtime' to exist…”
+  - Ensure `npm install` completed successfully.
+  - `tsconfig.json` already has `"jsx": "react-jsx"`.
+  - React 19 includes built-in types; `@types/react` and `@types/react-dom` are not required and may conflict if installed.
+  - Restart your IDE and Vite dev server if the error persists.
 
-- «API_KEY environment variable not set» (из `services/geminiService.ts`)
-  - Проверьте, что в `.env.local` задан `GEMINI_API_KEY` и после изменения вы перезапустили `npm run dev`.
+- “API_KEY environment variable not set” (from `services/geminiService.ts`)
+  - Make sure `.env.local` defines `GEMINI_API_KEY` and restart `npm run dev`.
 
-## Деплой
+## Deploy
 
-- Статические хостинги (Vercel/Netlify):
-  - Установить переменную окружения `GEMINI_API_KEY` в настройках проекта.
-  - Команда сборки: `npm run build`, директория билда: `dist`.
+- Static hosts (Vercel/Netlify):
+  - Configure `GEMINI_API_KEY` in project settings.
+  - Build command: `npm run build`, output dir: `dist`.
 
-## Лицензия
+## License
 
-MIT — используйте свободно в учебных и продакшн-целях.
+MIT — free to use for learning and production.
 
